@@ -22,12 +22,12 @@
 **Etapa 0.1 — Primera versión con datos reales**
 - Objetivo: descubrir artistas poco escuchados de rock argentino usando solo datos de Spotify.
 - Hecho: v0.0.1 (login y cuatro búsquedas) y v0.0.2 (sin géneros: la escena sale de playlists de usuarios; ver CHANGELOG).
+- Prueba real de v0.0.2 (2026-12-18, cuenta del dueño): las cuatro pestañas OK. Escena «rock argentino»: 56 artistas con 3 playlists. Artista: colaboradores de El Mató… Playlists: «Rock Argentino Emergente», 18 artistas. Recientes: 16 lanzamientos en 30 de 234 artistas de la escena.
 - Pestañas en v0.0.2: Escena (artistas que más se repiten en playlists de usuarios sobre el tema), Artista (colaboradores), Playlists (artistas de una playlist) y Recientes (discos y simples de los últimos 90 días de artistas de la escena). En las tres que listan artistas se ocultan los muy conocidos con una lista fija (`MUY_CONOCIDOS` en app.js).
 
 ## 3. Pendientes (en orden: el primero es la próxima tarea)
-1. Prueba real de v0.0.2 en la web publicada — listo cuando: las cuatro pestañas devuelven artistas reales de rock argentino sin error. Resultado: [completar]
-2. Ajustar la lista `MUY_CONOCIDOS` y las palabras de `RE_PL` (qué playlists cuentan como escena) según lo que aparezca en las pruebas.
-3. Probar el alta de otro usuario (User Management del panel de Spotify).
+1. Ajustar la lista `MUY_CONOCIDOS` y las palabras de `RE_PL` (qué playlists cuentan como escena) según lo que aparezca al usarla. Candidatos vistos en la prueba de v0.0.2 que hoy no se ocultan: Los Rodríguez, Los Caballeros de la Quema, Fabiana Cantilo, Los Fundamentalistas del Aire Acondicionado, Juana Molina, Los Espíritus.
+2. Probar el alta de otro usuario (User Management del panel de Spotify).
 
 ## 4. Decisiones vigentes
 - 2026-12-17 Todo sale de la API oficial de Spotify — pedido del usuario; nada de scraping (va contra las condiciones de Spotify).
