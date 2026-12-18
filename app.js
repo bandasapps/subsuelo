@@ -110,7 +110,7 @@ async function asegurarFans(ids, max) {
 
 // ---------- País con MusicBrainz (caché 30 días, de a 1 por segundo) ----------
 const paises = leerJSON("ss_pais", {}); // { nombreNormalizado: { p: "AR" | "CL" | "", t } }
-const mbCola = []; let mbCorriendo = false;
+const mbCola = [], mbReint = {}; let mbCorriendo = false;
 const paisDe = (nombre) => { const v = paises[norm(nombre)]; return v && Date.now() - v.t < 30 * 864e5 ? v.p : undefined; };
 function pedirPaises(nombres) {
   nombres.forEach((n) => { if (paisDe(n) === undefined && !mbCola.includes(n)) mbCola.push(n); });
@@ -124,11 +124,16 @@ async function correrMB() {
     if (paisDe(nombre) !== undefined) continue;
     try {
       const r = await fetch(MB + "/artist?" + new URLSearchParams({ query: 'artist:"' + nombre.replace(/"/g, "") + '"', fmt: "json", limit: 5 }));
-      if (r.status === 503) { mbCola.unshift(nombre); await dormir(3000); continue; }
+      if (r.status === 503) { // MusicBrainz ocupado: hasta 3 reintentos por nombre
+        mbReint[nombre] = (mbReint[nombre] || 0) + 1;
+        if (mbReint[nombre] <= 3) mbCola.push(nombre);
+        await dormir(3000); continue;
+      }
       const d = await r.json();
       const iguales = (d.artists || []).filter((a) => a.score >= 90 && norm(a.name) === norm(nombre));
       const pais = (a) => a.country || (a.area && a.area.name === "Argentina" ? "AR" : "");
-      const p = iguales.some((a) => pais(a) === "AR") ? "AR" : (iguales.map(pais).find(Boolean) || "");
+      // Con homónimos no se decide: solo se marca otro país si hay un único artista con ese nombre.
+      const p = iguales.some((a) => pais(a) === "AR") ? "AR" : (iguales.length === 1 ? pais(iguales[0]) : "");
       paises[norm(nombre)] = { p, t: Date.now() };
       if (++cambios % 5 === 0) { guardar("ss_pais", JSON.stringify(paises)); repintar(); }
     } catch (e) { /* sin dato de país */ }
@@ -151,7 +156,7 @@ function pasa(nombre, id) {
 function etiquetas(nombre, id) {
   const f = id != null && fans[id] ? fans[id].f : null;
   const p = paisDe(nombre);
-  return [f != null ? fmtN(f) + " fans en Deezer" : "", p === "AR" ? "Argentina" : p ? "País: " + p : ""].filter(Boolean).join(" · ");
+  return [f != null ? fmtN(f) + " fans en Deezer" : "", p === "AR" ? "Argentina" : p ? "MusicBrainz: " + p + " (¿homónimo?)" : ""].filter(Boolean).join(" · ");
 }
 
 // ---------- Escena guardada (para Recientes) ----------
@@ -370,8 +375,9 @@ function iniciar() {
     document.querySelectorAll("[data-gen]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.gen === st.escena));
     correr(() => buscarEscena(false));
   });
+  const fPais = leer("ss_fpais"); if (fPais !== null) $("fPais").checked = fPais === "1";
   const fFans = leer("ss_fmax"); if (fFans !== null && [...$("fFans").options].some((o) => o.value === fFans)) $("fFans").value = fFans;
-  ["fFans", "fConocidos", "fPais"].forEach((id) => $(id).addEventListener("change", () => { if (id === "fFans") guardar("ss_fmax", $("fFans").value); aviso(""); repintar(); }));
+  ["fFans", "fConocidos", "fPais"].forEach((id) => $(id).addEventListener("change", () => { if (id === "fFans") guardar("ss_fmax", $("fFans").value); if (id === "fPais") guardar("ss_fpais", $("fPais").checked ? "1" : "0"); aviso(""); repintar(); }));
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => cambiarTab(b.dataset.tab)));
   $("escenaBuscar").addEventListener("click", () => correr(() => buscarEscena(false)));
   $("refForm").addEventListener("submit", (e) => { e.preventDefault(); correr(buscarReferencia); });

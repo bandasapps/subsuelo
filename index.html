@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="v0.0.4">
+<meta name="app-version" content="v0.0.5">
 <title>Subsuelo · rock argentino poco escuchado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -80,7 +80,7 @@ nav button[aria-current="page"]::before{background:var(--acc)}
         <option value="1000">Hasta 1.000 fans</option><option value="5000" selected>Hasta 5.000 fans</option>
         <option value="20000">Hasta 20.000 fans</option><option value="0">Sin tope</option></select></label>
       <label class="check"><input id="fConocidos" type="checkbox" checked> Ocultar los muy conocidos</label>
-      <label class="check"><input id="fPais" type="checkbox" checked> Ocultar los que MusicBrainz marca de otro país</label>
+      <label class="check"><input id="fPais" type="checkbox"> Ocultar los que MusicBrainz marca de otro país (puede confundir bandas con el mismo nombre)</label>
     </section>
 
     <section class="panel" data-panel="escena">
@@ -126,7 +126,7 @@ nav button[aria-current="page"]::before{background:var(--acc)}
     <button type="button" data-tab="recientes">Recientes</button>
   </div></nav>
 </div>
-<script src="app.js?v=0.0.4"></script>
+<script src="app.js?v=0.0.5"></script>
 <!-- ===== Versión (estándar caja de apps) — bloque autónomo =====
      Requiere en el <head>: <meta name="app-version" content="vX.Y.Z">
      y en el encabezado: <button id="verBtn" class="vs-ver" type="button">v—</button>
