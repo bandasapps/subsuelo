@@ -37,7 +37,7 @@
 - 2026-12-17 Argentina se aproxima por el género de Spotify (rock argentino, rock nacional…): Spotify no informa el país del artista. `market=AR` solo filtra disponibilidad. (Invalidado por la prueba del 2026-12-18: el nivel Personal no devuelve géneros; ver Pendientes.)
 - 2026-12-17 Relaciones entre artistas: colaboraciones en discos y playlists de usuarios. «Artistas relacionados» y recomendaciones no existen para apps nuevas.
 - 2026-12-18 Repo en la organización bandasapps (como TOQUE).
-- 2026-12-18 La app de Claude no tiene permiso de push en bandasapps: los cambios se suben con el editor web de GitHub (un commit por archivo; la etiqueta de Release va en el último).
+- 2026-12-18 Acceso de Claude regularizado: la cuenta luchorcompartidos es colaboradora (Write) de bandasapps/subsuelo y la app de Claude en GitHub incluye el repo. Los cambios se suben con git push directo a main (sin navegador).
 - 2026-12-18 Confirmado en el nivel Personal: responden `/search`, `/artists?ids=`, `/artists/{id}/albums`, `/albums?ids=` y `/playlists/{id}/items`.
 
 ## 5. Datos técnicos de esta app
