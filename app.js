@@ -17,7 +17,9 @@ const MAX_OFFSET = 1000;   // Spotify no devuelve resultados más allá de este 
 const ESCENAS = ["rock argentino", "rock nacional", "rock under argentino", "rock emergente argentino",
   "indie argentino", "punk argentino", "stoner argentino", "post punk argentino", "metal argentino"];
 const BASE_ESCENA = ["rock argentino", "rock under argentino", "rock emergente argentino"]; // para armar la escena de Recientes
-const RE_PL = /rock|punk|metal|indie|under|emergent|stoner|psicod|garage|grunge|post|alternativ|nacional|argentin|banda/i;
+const RE_PL = /rock|rocanrol|punk|metal|indie|under|emergent|stoner|psicod|garage|grunge|post|alternativ|nacional|argentin|banda|barrial|blues|shoegaze|noise|hardcore|emo|surf|autogestion|independient|nuev[oa]s? (bandas|artistas)|descubr/i;
+// Playlists de clásicos o éxitos: traen sobre todo a los consagrados, no cuentan como escena.
+const RE_PL_NO = /cl[aá]sic|hits|[eé]xitos|grandes|leyendas|esencial|himnos|mejores|best of|top \d|\b(60|70|80|90)s?\b|d[eé]cada|ochentas|noventas|historia del rock|tribut/i;
 const PL_POR_TANDA = 3;     // playlists que se leen por cada «Buscar» / «Cargar más»
 const DIAS_RECIENTES = 90;  // lanzamientos de los últimos 3 meses
 const ART_POR_TANDA = 30;   // artistas de la escena revisados por tanda en Recientes
@@ -37,7 +39,15 @@ const MUY_CONOCIDOS = new Set([
   "Estelares", "Pez", "Riff", "Pappo", "Pappo's Blues", "La Mississippi", "Memphis la Blusera", "Los Fabulosos Cadillacs", "Los Piojos",
   "Los Enanitos Verdes", "Los Redondos", "Los Abuelos de la Nada", "Los Ratones Paranoicos", "Los Gardelitos", "Los Tipitos",
   "Eruca Sativa", "Marilina Bertoldi", "Lali", "Tini", "Emilia", "María Becerra", "Nicki Nicole", "Trueno", "Tiago PZK", "Divino Niño",
-  "Peces Raros", "Louta", "Dillom", "Mujer Cebra"
+  "Peces Raros", "Louta", "Dillom", "Mujer Cebra",
+  // v0.0.3: vistos en la prueba de v0.0.2 y otros consagrados
+  "Los Rodríguez", "Los Caballeros de la Quema", "Fabiana Cantilo", "Los Fundamentalistas del Aire Acondicionado", "Juana Molina",
+  "Los Espíritus", "Moris", "Litto Nebbia", "Los Gatos", "Color Humano", "Aquelarre", "David Lebón", "Pedro Aznar", "Nito Mestre",
+  "Celeste Carballo", "Raúl Porchetto", "Los Brujos", "Juana la Loca", "Peligrosos Gorriones", "Man Ray", "Hilda Lizarazu",
+  "Los Twist", "G.I.T.", "Suéter", "Fricción", "Los Violadores", "2 Minutos", "Flema", "Cadena Perpetua", "Expulsados", "Carajo",
+  "Cielo Razzo", "Vicentico", "Fidel Nadal", "Todos Tus Muertos", "Illya Kuryaki and the Valderramas", "Dante Spinetta",
+  "Emmanuel Horvilleur", "Nonpalidece", "Dread Mar I", "Los Natas", "Rosal", "Valle de Muñecas", "Él Mató a un Policía Motorizado",
+  "Las Ligas Menores", "Usted Señalemelo", "Silvestre y la Naranja", "Benito Cerati", "Guillermo Beresñak", "Ricardo Mollo"
 ].map(norm));
 const esConocido = (nombre) => MUY_CONOCIDOS.has(norm(nombre));
 
@@ -156,7 +166,7 @@ async function leerPlaylist(id) {
   });
   return cuenta;
 }
-const deEscena = (p) => RE_PL.test((p.name || "") + " " + (p.description || ""));
+const deEscena = (p) => { const t = (p.name || "") + " " + (p.description || ""); return RE_PL.test(t) && !RE_PL_NO.test(t); };
 
 // ---------- Estado y pintado ----------
 const st = { tab: "escena", escena: ESCENAS[0], ocupado: false };
