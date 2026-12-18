@@ -1,7 +1,7 @@
 # Subsuelo
 
-Webapp para descubrir artistas poco escuchados del rock argentino, con datos de la API oficial de Spotify.
+Webapp para descubrir artistas poco escuchados del rock argentino, con datos públicos de Deezer y MusicBrainz. Se usa sin cuenta.
 
 https://bandasapps.github.io/subsuelo/
 
-Para usarla hace falta una cuenta de Spotify dada de alta en la app (panel de desarrolladores › User Management). Spotify no informa reproducciones: «menos escuchados» es una aproximación.
+No hace falta cuenta. «Poco escuchados» se mide por los fans del artista en Deezer; el país sale de MusicBrainz cuando el artista está cargado. Cada resultado tiene links para escuchar en Deezer o buscarlo en Spotify.

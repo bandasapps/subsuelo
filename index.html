@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="v0.0.3">
+<meta name="app-version" content="v0.0.4">
 <title>Subsuelo · rock argentino poco escuchado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -31,7 +31,7 @@ code{color:var(--acc)}
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#141311}
 form{display:flex;gap:8px;flex-wrap:wrap}
 label.campo{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut);flex:1 1 220px}
-input[type=text]{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
+select,input[type=text]{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
 input::placeholder{color:var(--dim)}
 form .btn{align-self:flex-end;min-height:44px}
 .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
@@ -53,6 +53,7 @@ form .btn{align-self:flex-end;min-height:44px}
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .txt b{font-size:14px}.txt span{font-size:12px;color:var(--mut)}.txt em{font-style:normal;font-size:11px;color:var(--acc)}
 .play{width:44px;height:44px;flex:none;border-radius:999px;background:var(--acc);color:#141311;display:flex;align-items:center;justify-content:center}
+.links{display:flex;gap:10px;font-size:12px}.filtros{gap:8px}.filtros label.campo{flex:none}
 .vacio{margin:0;font-size:13px;color:var(--dim)}
 .pie{margin:4px 0 0;font-size:11px;color:var(--dim)}
 nav{position:fixed;left:0;right:0;bottom:0;background:#1A1916;border-top:1px solid #2B2925}
@@ -70,52 +71,52 @@ nav button[aria-current="page"]::before{background:var(--acc)}
   <header>
     <div class="fila">
       <div class="fila" style="gap:10px"><h1>Subsuelo</h1><button id="verBtn" class="vs-ver" type="button">v—</button></div>
-      <div class="fila"><button id="entrar" class="btn" type="button">Entrar con Spotify</button><button id="salir" class="btn sec" type="button" hidden>Salir</button></div>
-    </div>
-    <p class="sub">Lo menos escuchado del rock argentino, según Spotify</p>
+          </div>
+    <p class="sub">Lo menos escuchado del rock argentino. Sin cuenta: busca cualquiera.</p>
   </header>
   <main>
-    <section id="bienvenida" class="bienv">
-      <p>Para buscar, entrá con tu cuenta de Spotify. La cuenta tiene que estar dada de alta en la app (panel de desarrolladores de Spotify › User Management).</p>
-      <button id="entrar2" class="btn" type="button" style="align-self:flex-start">Entrar con Spotify</button>
+    <section class="panel filtros" aria-label="Filtros">
+      <label class="campo">Poco escuchados: tope de fans en Deezer<select id="fFans">
+        <option value="1000">Hasta 1.000 fans</option><option value="5000" selected>Hasta 5.000 fans</option>
+        <option value="20000">Hasta 20.000 fans</option><option value="0">Sin tope</option></select></label>
+      <label class="check"><input id="fConocidos" type="checkbox" checked> Ocultar los muy conocidos</label>
+      <label class="check"><input id="fPais" type="checkbox" checked> Ocultar los que MusicBrainz marca de otro país</label>
     </section>
 
     <section class="panel" data-panel="escena">
       <h2>Por escena</h2>
       <div id="chips" class="chips"></div>
-      <p class="nota">Spotify ya no informa géneros, así que la escena se arma con playlists de usuarios sobre el tema: aparecen los artistas que más se repiten entre ellas.</p>
-      <label class="check"><input id="escFiltro" type="checkbox" checked> Ocultar los muy conocidos</label>
+      <p class="nota">La escena se arma con playlists de usuarios de Deezer sobre el tema: aparecen los artistas que más se repiten entre ellas.</p>
       <button id="escenaBuscar" class="btn" type="button" data-busca style="align-self:flex-start">Buscar</button>
     </section>
 
     <section class="panel" data-panel="artista" hidden>
       <h2>Desde un artista</h2>
-      <form id="refForm"><label class="campo">Artista de referencia<input id="refTexto" type="text" placeholder="Buscar artista en Spotify" autocomplete="off"></label><button class="btn" type="submit" data-busca>Buscar</button></form>
+      <form id="refForm"><label class="campo">Artista de referencia<input id="refTexto" type="text" placeholder="Buscar artista" autocomplete="off"></label><button class="btn" type="submit" data-busca>Buscar</button></form>
       <div id="refOpciones" class="opciones"></div>
-      <p class="nota">Elegí el artista y aparecen quienes compartieron temas con él en sus discos recientes.</p>
+      <p class="nota">Elegí el artista y aparecen los parecidos según Deezer.</p>
     </section>
 
     <section class="panel" data-panel="playlists" hidden>
       <h2>Playlists de la escena</h2>
       <form id="plForm"><label class="campo">Palabras para buscar playlists<input id="plTexto" type="text" placeholder="rock argentino emergente" autocomplete="off"></label><button class="btn" type="submit" data-busca>Buscar</button></form>
-      <label class="check"><input id="plFiltro" type="checkbox" checked> Ocultar los muy conocidos</label>
       <div id="plOpciones" class="opciones"></div>
     </section>
 
     <section class="panel" data-panel="recientes" hidden>
       <h2>Lanzamientos de la escena</h2>
-      <p class="nota">Discos y simples de los últimos 3 meses de artistas de la escena (sacados de playlists de usuarios sobre rock argentino, sin los muy conocidos). La primera vez tarda un poco más.</p>
+      <p class="nota">Discos y simples de los últimos 3 meses de artistas de la escena (sacados de playlists de usuarios sobre rock argentino, con los filtros de arriba). La primera vez tarda un poco más.</p>
       <form id="recForm"><label class="campo">Filtrar por palabras (opcional: disco o artista)<input id="recTexto" type="text" placeholder="Opcional" autocomplete="off"></label><button class="btn" type="submit" data-busca>Buscar</button></form>
     </section>
 
     <p id="aviso" class="aviso" role="status" hidden></p>
-    <p id="cargando" class="cargando" hidden>Buscando en Spotify…</p>
+    <p id="cargando" class="cargando" hidden>Buscando en Deezer…</p>
 
     <section aria-live="polite" style="display:flex;flex-direction:column;gap:8px">
       <div class="res-cab"><h3 id="resTitulo"></h3><span id="resCuenta"></span></div>
       <div id="resultados"></div>
       <button id="mas" class="btn sec" type="button" data-busca hidden>Cargar más</button>
-      <p class="pie">Spotify no informa reproducciones: «menos escuchados» es una aproximación.</p>
+      <p class="pie">Datos: Deezer (fans, parecidos, playlists) y MusicBrainz (país, cuando está cargado). «Poco escuchados» se mide por fans en Deezer.</p>
     </section>
   </main>
   <nav aria-label="Búsquedas"><div>
@@ -125,7 +126,7 @@ nav button[aria-current="page"]::before{background:var(--acc)}
     <button type="button" data-tab="recientes">Recientes</button>
   </div></nav>
 </div>
-<script src="app.js?v=0.0.2"></script>
+<script src="app.js?v=0.0.4"></script>
 <!-- ===== Versión (estándar caja de apps) — bloque autónomo =====
      Requiere en el <head>: <meta name="app-version" content="vX.Y.Z">
      y en el encabezado: <button id="verBtn" class="vs-ver" type="button">v—</button>
