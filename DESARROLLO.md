@@ -13,7 +13,7 @@
 | URL publicada | https://bandasapps.github.io/subsuelo/ |
 | Tipo | Web HTML (GitHub Pages desde main) |
 | Estado | Prototipo publicado |
-| Última versión (Release) | v0.0.1 — 2026-12-18 |
+| Última versión (Release) | v0.0.2 — 2026-12-18 |
 | Se conecta con | Spotify Web API (nivel Personal) |
 | Dispositivos viejos (Android 5/6) | No aplica (sin APK) |
 | Guías del repo home que aplican | ESTANDAR-VERSIONES.md; GUIA-TECNICA.md: «Entorno de Claude para probar» |
@@ -21,22 +21,22 @@
 ## 2. Etapa actual
 **Etapa 0.1 — Primera versión con datos reales**
 - Objetivo: descubrir artistas poco escuchados de rock argentino usando solo datos de Spotify.
-- Hecho en v0.0.1: login con Spotify (PKCE) y las cuatro búsquedas (género, colaboradores de un artista, playlists de usuarios, discos tag:new + tag:hipster).
-- Prueba real (2026-12-18, cuenta del dueño): login OK. Artista OK (Divididos: 19 colaboradores). Playlists OK solo sin el filtro (35 artistas). Recientes OK solo sin el filtro, pero trae discos de todo el mundo. Género: 0 resultados.
+- Hecho: v0.0.1 (login y cuatro búsquedas) y v0.0.2 (sin géneros: la escena sale de playlists de usuarios; ver CHANGELOG).
+- Pestañas en v0.0.2: Escena (artistas que más se repiten en playlists de usuarios sobre el tema), Artista (colaboradores), Playlists (artistas de una playlist) y Recientes (discos y simples de los últimos 90 días de artistas de la escena). En las tres que listan artistas se ocultan los muy conocidos con una lista fija (`MUY_CONOCIDOS` en app.js).
 
 ## 3. Pendientes (en orden: el primero es la próxima tarea)
-1. Arreglar lo que falló en la prueba real — listo cuando: las cuatro pestañas devuelven artistas reales de rock argentino sin error.
-   - Género: en el nivel Personal `genre:"rock argentino"` (y cualquier género de varias palabras: rock nacional, argentine rock…) devuelve 0; `genre:rock` sí responde. Reemplazar por otra fuente (p. ej. artistas de playlists de la escena o búsqueda por texto).
-   - Filtros «Solo artistas con géneros de rock argentino» (Playlists y Recientes): vacían siempre la lista porque los objetos de artista ya no traen `genres` (solo id, name, images, external_urls, href, type, uri). Sacarlos o reemplazarlos; también el texto «Sin géneros cargados en Spotify» de las tarjetas.
-   - Recientes: acotar a Argentina (sin `genres` no hay cómo filtrar por artista).
-2. Probar el alta de otro usuario (User Management del panel de Spotify).
+1. Prueba real de v0.0.2 en la web publicada — listo cuando: las cuatro pestañas devuelven artistas reales de rock argentino sin error. Resultado: [completar]
+2. Ajustar la lista `MUY_CONOCIDOS` y las palabras de `RE_PL` (qué playlists cuentan como escena) según lo que aparezca en las pruebas.
+3. Probar el alta de otro usuario (User Management del panel de Spotify).
 
 ## 4. Decisiones vigentes
 - 2026-12-17 Todo sale de la API oficial de Spotify — pedido del usuario; nada de scraping (va contra las condiciones de Spotify).
 - 2026-12-17 «Menos de 1000 reproducciones» no se puede filtrar: la API no da reproducciones y desde feb-2026 el nivel Personal no recibe `popularity` ni `followers`. Se aproxima con páginas profundas de resultados y `tag:hipster` (10% menos popular, solo discos).
-- 2026-12-17 Argentina se aproxima por el género de Spotify (rock argentino, rock nacional…): Spotify no informa el país del artista. `market=AR` solo filtra disponibilidad. (Invalidado por la prueba del 2026-12-18: el nivel Personal no devuelve géneros; ver Pendientes.)
+- 2026-12-17 Argentina se aproxima por el género de Spotify (rock argentino, rock nacional…): Spotify no informa el país del artista. `market=AR` solo filtra disponibilidad. (Reemplazada el 2026-12-18, ver abajo.)
 - 2026-12-17 Relaciones entre artistas: colaboraciones en discos y playlists de usuarios. «Artistas relacionados» y recomendaciones no existen para apps nuevas.
 - 2026-12-18 Repo en la organización bandasapps (como TOQUE).
+- 2026-12-18 Sin géneros ni popularidad en el nivel Personal, «rock argentino» = escena: artistas que aparecen en playlists de usuarios (no de Spotify) cuyo nombre o descripción tiene palabras de rock (`RE_PL`). «Poco escuchado» = fuera de una lista fija de muy conocidos. La escena se guarda en el navegador (`ss_escena`, 3 días) y la usa Recientes; también suman las playlists abiertas en Escena y Playlists.
+- 2026-12-18 Recientes deja `tag:new tag:hipster` (traía discos de todo el mundo): revisa los lanzamientos de 30 artistas de la escena por tanda con `/artists/{id}/albums`.
 - 2026-12-18 Acceso de Claude regularizado: la cuenta luchorcompartidos es colaboradora (Write) de bandasapps/subsuelo y la app de Claude en GitHub incluye el repo. Los cambios se suben con git push directo a main (sin navegador).
 - 2026-12-18 Confirmado en el nivel Personal: responden `/search`, `/artists?ids=`, `/artists/{id}/albums`, `/albums?ids=` y `/playlists/{id}/items`.
 

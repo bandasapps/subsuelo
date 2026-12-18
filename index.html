@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="v0.0.1">
+<meta name="app-version" content="v0.0.2">
 <title>Subsuelo · rock argentino poco escuchado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -80,11 +80,12 @@ nav button[aria-current="page"]::before{background:var(--acc)}
       <button id="entrar2" class="btn" type="button" style="align-self:flex-start">Entrar con Spotify</button>
     </section>
 
-    <section class="panel" data-panel="genero">
-      <h2>Por género</h2>
+    <section class="panel" data-panel="escena">
+      <h2>Por escena</h2>
       <div id="chips" class="chips"></div>
-      <p class="nota">Busca <code>genre:"…"</code> y empieza por las últimas páginas de resultados, donde suelen quedar los menos conocidos.</p>
-      <button id="generoBuscar" class="btn" type="button" data-busca style="align-self:flex-start">Buscar</button>
+      <p class="nota">Spotify ya no informa géneros, así que la escena se arma con playlists de usuarios sobre el tema: aparecen los artistas que más se repiten entre ellas.</p>
+      <label class="check"><input id="escFiltro" type="checkbox" checked> Ocultar los muy conocidos</label>
+      <button id="escenaBuscar" class="btn" type="button" data-busca style="align-self:flex-start">Buscar</button>
     </section>
 
     <section class="panel" data-panel="artista" hidden>
@@ -97,15 +98,14 @@ nav button[aria-current="page"]::before{background:var(--acc)}
     <section class="panel" data-panel="playlists" hidden>
       <h2>Playlists de la escena</h2>
       <form id="plForm"><label class="campo">Palabras para buscar playlists<input id="plTexto" type="text" placeholder="rock argentino emergente" autocomplete="off"></label><button class="btn" type="submit" data-busca>Buscar</button></form>
-      <label class="check"><input id="plFiltro" type="checkbox" checked> Solo artistas con géneros de rock argentino</label>
+      <label class="check"><input id="plFiltro" type="checkbox" checked> Ocultar los muy conocidos</label>
       <div id="plOpciones" class="opciones"></div>
     </section>
 
     <section class="panel" data-panel="recientes" hidden>
-      <h2>Discos recién salidos</h2>
-      <p class="nota">Últimas 2 semanas y 10% menos popular: <code>tag:new tag:hipster</code>.</p>
-      <form id="recForm"><label class="campo">Palabras opcionales (nombre de disco o artista)<input id="recTexto" type="text" placeholder="Opcional" autocomplete="off"></label><button class="btn" type="submit" data-busca>Buscar</button></form>
-      <label class="check"><input id="recFiltro" type="checkbox" checked> Solo artistas con géneros de rock argentino</label>
+      <h2>Lanzamientos de la escena</h2>
+      <p class="nota">Discos y simples de los últimos 3 meses de artistas de la escena (sacados de playlists de usuarios sobre rock argentino, sin los muy conocidos). La primera vez tarda un poco más.</p>
+      <form id="recForm"><label class="campo">Filtrar por palabras (opcional: disco o artista)<input id="recTexto" type="text" placeholder="Opcional" autocomplete="off"></label><button class="btn" type="submit" data-busca>Buscar</button></form>
     </section>
 
     <p id="aviso" class="aviso" role="status" hidden></p>
@@ -119,13 +119,13 @@ nav button[aria-current="page"]::before{background:var(--acc)}
     </section>
   </main>
   <nav aria-label="Búsquedas"><div>
-    <button type="button" data-tab="genero">Género</button>
+    <button type="button" data-tab="escena">Escena</button>
     <button type="button" data-tab="artista">Artista</button>
     <button type="button" data-tab="playlists">Playlists</button>
     <button type="button" data-tab="recientes">Recientes</button>
   </div></nav>
 </div>
-<script src="app.js?v=0.0.1"></script>
+<script src="app.js?v=0.0.2"></script>
 <!-- ===== Versión (estándar caja de apps) — bloque autónomo =====
      Requiere en el <head>: <meta name="app-version" content="vX.Y.Z">
      y en el encabezado: <button id="verBtn" class="vs-ver" type="button">v—</button>

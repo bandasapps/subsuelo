@@ -1,3 +1,4 @@
 # CHANGELOG — Subsuelo
 
+- v0.0.2 — 2026-12-18 — Arreglos de la prueba real: Spotify ya no da géneros, así que la pestaña Género pasa a Escena (artistas de playlists de usuarios sobre el tema), los filtros de géneros se reemplazan por «Ocultar los muy conocidos» y Recientes muestra lanzamientos de los últimos 90 días de artistas de la escena (antes traía discos de todo el mundo).
 - v0.0.1 — 2026-12-18 — Primera versión: login con Spotify (PKCE) y búsquedas por género, colaboradores de un artista, playlists de usuarios y discos recién salidos poco populares; bloque de versión y Releases automáticas.
