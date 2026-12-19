@@ -1,5 +1,6 @@
 # CHANGELOG — Subsuelo
 
+- v0.0.6 — 2026-12-19 — Topes de 50, 100, 250 y 500 fans; tope por índice de escuchas (rank de Deezer); orden elegible (por defecto menos escuchados: índice y fans); buscador por nombre en los resultados; botón «Ya lo conozco» con lista para deshacer; los de los rankings de Deezer cuentan como muy conocidos; Escena sigue a los curadores de playlists de under; más escenas (emergentes, autogestivo, independiente, platense, rosarino, cordobés, mendocino); link a Bandcamp.
 - v0.0.5 — 2026-12-18 — Ajustes de la prueba real de v0.0.4: «Ocultar los de otro país» viene destildado y solo marca otro país si MusicBrainz tiene un único artista con ese nombre (evita confundir homónimos); MusicBrainz ocupado se reintenta hasta 3 veces.
 - v0.0.4 — 2026-12-18 — Búsqueda libre sin cuenta: los datos pasan de Spotify a la API pública de Deezer (playlists de usuarios, fans y artistas parecidos) y MusicBrainz (país). Filtros comunes: tope de fans, ocultar muy conocidos y ocultar los de otro país. Spotify queda como link para escuchar.
 - v0.0.3 — 2026-12-18 — Se ocultan más artistas muy conocidos (Los Rodríguez, Caballeros de la Quema, Fabiana Cantilo, Juana Molina, Los Espíritus y otros consagrados) y las playlists de clásicos o éxitos ya no cuentan como escena.

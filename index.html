@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="v0.0.5">
+<meta name="app-version" content="v0.0.6">
 <title>Subsuelo · rock argentino poco escuchado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -31,7 +31,7 @@ code{color:var(--acc)}
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#141311}
 form{display:flex;gap:8px;flex-wrap:wrap}
 label.campo{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut);flex:1 1 220px}
-select,input[type=text]{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
+select,input[type=text],input[type=search]{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:15px}
 input::placeholder{color:var(--dim)}
 form .btn{align-self:flex-end;min-height:44px}
 .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
@@ -54,6 +54,8 @@ form .btn{align-self:flex-end;min-height:44px}
 .txt b{font-size:14px}.txt span{font-size:12px;color:var(--mut)}.txt em{font-style:normal;font-size:11px;color:var(--acc)}
 .play{width:44px;height:44px;flex:none;border-radius:999px;background:var(--acc);color:#141311;display:flex;align-items:center;justify-content:center}
 .links{display:flex;gap:10px;font-size:12px}.filtros{gap:8px}.filtros label.campo{flex:none}
+.ocultar{min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:12px}
+.links{flex-wrap:wrap;align-items:center}.ocultos{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mut)}
 .vacio{margin:0;font-size:13px;color:var(--dim)}
 .pie{margin:4px 0 0;font-size:11px;color:var(--dim)}
 nav{position:fixed;left:0;right:0;bottom:0;background:#1A1916;border-top:1px solid #2B2925}
@@ -77,10 +79,19 @@ nav button[aria-current="page"]::before{background:var(--acc)}
   <main>
     <section class="panel filtros" aria-label="Filtros">
       <label class="campo">Poco escuchados: tope de fans en Deezer<select id="fFans">
-        <option value="1000">Hasta 1.000 fans</option><option value="5000" selected>Hasta 5.000 fans</option>
+        <option value="50">Hasta 50 fans</option><option value="100">Hasta 100 fans</option><option value="250">Hasta 250 fans</option>
+        <option value="500">Hasta 500 fans</option><option value="1000">Hasta 1.000 fans</option><option value="5000" selected>Hasta 5.000 fans</option>
         <option value="20000">Hasta 20.000 fans</option><option value="0">Sin tope</option></select></label>
-      <label class="check"><input id="fConocidos" type="checkbox" checked> Ocultar los muy conocidos</label>
+      <label class="campo">Tope por índice de escuchas (Deezer no publica reproducciones: cada tema tiene un índice de 0 a ~1.000.000)<select id="fRank">
+        <option value="0" selected>Sin tope</option><option value="100000">Hasta 100.000</option><option value="200000">Hasta 200.000</option>
+        <option value="300000">Hasta 300.000</option><option value="400000">Hasta 400.000</option><option value="500000">Hasta 500.000</option></select></label>
+      <label class="campo">Ordenar<select id="fOrden">
+        <option value="escuchas" selected>Menos escuchados primero (índice y fans)</option><option value="fans">Menos fans primero</option>
+        <option value="fansDesc">Más fans primero</option><option value="nombre">Nombre (A–Z)</option><option value="original">Como vienen (escena: los más repetidos)</option></select></label>
+      <label class="campo">Buscar en los resultados<input id="fTexto" type="search" placeholder="Nombre de la banda" autocomplete="off"></label>
+      <label class="check"><input id="fConocidos" type="checkbox" checked> Ocultar los muy conocidos (lista fija + rankings de Deezer)</label>
       <label class="check"><input id="fPais" type="checkbox"> Ocultar los que MusicBrainz marca de otro país (puede confundir bandas con el mismo nombre)</label>
+      <div id="ocultosBox" class="ocultos" hidden><span><span id="ocultosCuenta"></span> · tocá uno para volver a mostrarlo · <button id="ocultosTodos" type="button" class="ocultar">Mostrar todos</button></span><div id="ocultosLista" class="chips"></div></div>
     </section>
 
     <section class="panel" data-panel="escena">
@@ -116,7 +127,7 @@ nav button[aria-current="page"]::before{background:var(--acc)}
       <div class="res-cab"><h3 id="resTitulo"></h3><span id="resCuenta"></span></div>
       <div id="resultados"></div>
       <button id="mas" class="btn sec" type="button" data-busca hidden>Cargar más</button>
-      <p class="pie">Datos: Deezer (fans, parecidos, playlists) y MusicBrainz (país, cuando está cargado). «Poco escuchados» se mide por fans en Deezer.</p>
+      <p class="pie">Datos: Deezer (fans, parecidos, playlists) y MusicBrainz (país, cuando está cargado). «Poco escuchados» se mide por fans y por el índice de escuchas de su tema más escuchado en Deezer (no hay datos públicos de reproducciones).</p>
     </section>
   </main>
   <nav aria-label="Búsquedas"><div>
@@ -126,7 +137,7 @@ nav button[aria-current="page"]::before{background:var(--acc)}
     <button type="button" data-tab="recientes">Recientes</button>
   </div></nav>
 </div>
-<script src="app.js?v=0.0.5"></script>
+<script src="app.js?v=0.0.6"></script>
 <!-- ===== Versión (estándar caja de apps) — bloque autónomo =====
      Requiere en el <head>: <meta name="app-version" content="vX.Y.Z">
      y en el encabezado: <button id="verBtn" class="vs-ver" type="button">v—</button>
